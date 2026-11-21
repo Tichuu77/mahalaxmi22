@@ -1,142 +1,112 @@
 "use client"
 
-import { Award, Building2, CheckCircle2, MapPin, Shield, Users } from "lucide-react"
+import { Check, ShieldCheck, TrendingUp, Sparkles, Phone, Award, Compass, Lightbulb, Landmark } from "lucide-react"
 
 const reasons = [
   {
+    icon: Landmark,
+    title: "Samruddhi Expressway Junction",
+    description: "Located at Mouza Sumthana directly on the Samruddhi Mahamarg Corridor — Nagpur's highest appreciation belt.",
+    stat: "7 Mins",
+    statLabel: "To MIHAN",
+  },
+  {
     icon: Award,
-    title: "Proven Excellence",
-    description: "Award-winning projects trusted by thousands of families across Nagpur.",
-    stat: "70+",
-    statLabel: "Projects",
-  },
-  {
-    icon: Building2,
-    title: "Innovation First",
-    description: "Modern layouts, smart planning, and forward-thinking infrastructure.",
-    stat: "13+",
-    statLabel: "Years",
-  },
-  {
-    icon: Users,
-    title: "Expert Team",
-    description: "Dedicated professionals with decades of real estate experience.",
-    stat: "17K+",
-    statLabel: "Clients",
-  },
-  {
-    icon: CheckCircle2,
-    title: "Customer Focused",
-    description: "Your satisfaction drives every decision from plot to possession.",
+    title: "100% NMRDA & MahaRERA Sanctioned",
+    description: "Approved under MahaRERA PP1190002602003 with sanctioned RL layout. Absolute safety and clear title guarantee.",
     stat: "100%",
-    statLabel: "RERA",
+    statLabel: "Clear Title",
   },
   {
-    icon: MapPin,
-    title: "Prime Locations",
-    description: "Near MIHAN, highways, hospitals & schools — where value grows.",
-    stat: "9+",
-    statLabel: "Locations",
-  },
-  {
-    icon: Shield,
-    title: "Quality Assured",
-    description: "NMRDA sanctioned, legally clear, and bank finance eligible plots.",
+    icon: TrendingUp,
+    title: "Up to 90% Bank Finance Approved",
+    description: "Pre-approved by leading nationalized and private banks (SBI, HDFC, ICICI, BoB) for quick loan processing.",
     stat: "90%",
     statLabel: "Finance",
+  },
+  {
+    icon: Compass,
+    title: "Clear RL Title & Instant Registry",
+    description: "Free of encumbrances with verified RL release. Buyers receive transparent paperwork, registry support & demarcation.",
+    stat: "524",
+    statLabel: "Sanctioned Plots",
+  },
+  {
+    icon: Lightbulb,
+    title: "Plots Starting from ₹35.4 Lakh*",
+    description: "Plot sizes from 1,130 to 5,000 sq.ft at competitive per-square-foot rates. Booking token starts from ₹51,000.",
+    stat: "₹35.4L*",
+    statLabel: "Starting Price",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Direct Developer Booking Desk",
+    description: "Direct booking with Mahalaxmi Infra — zero brokerage, transparent pricing, and complete end-to-end assistance.",
+    stat: "13+",
+    statLabel: "Years Trust",
   },
 ]
 
 export function WhyChooseUsSection() {
   return (
-    <section
-      id="why-choose-us"
-      className="relative overflow-hidden"
-      style={{ background: "linear-gradient(160deg, #f5f2ec 0%, #fff 50%, #f5f2ec 100%)" }}
-    >
-      {/* Decoration */}
-      <div
-        className="pointer-events-none absolute right-0 top-0 h-[400px] w-[400px] opacity-60"
-        style={{ background: "radial-gradient(circle at top right, rgba(201,134,43,0.07), transparent 70%)" }}
-      />
+    <section id="why-choose-us" className="py-14 sm:py-20 bg-stone-50 border-b border-stone-100">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
 
-      <div className="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24">
-        {/* Header */}
-        <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.3em] text-[var(--gold)]">
-              Why Choose Us
-            </p>
-            <h2
-              className="text-4xl font-bold leading-tight text-[var(--text-dark)] md:text-5xl"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              Why Thousands
-              <br />
-              <em className="not-italic text-[var(--green)]">Trust Mahalaxmi</em>
-            </h2>
+        {/* Section Header */}
+        <div className="text-center max-w-2xl mx-auto mb-10">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C9862b]/15 text-[#a86a1a] text-xs font-bold uppercase tracking-wider mb-2">
+            <Sparkles size={12} className="text-[#C9862b]" />
+            INVESTMENT HIGHLIGHTS
           </div>
-          <p className="max-w-sm text-sm leading-relaxed text-[var(--text-mid)]">
-            For over a decade, we&apos;ve built confidence, community, and long-term value for families across Nagpur.
+          <h2
+            className="text-2xl sm:text-4xl font-extrabold text-[#1e3831] leading-tight mb-2"
+            style={{ fontFamily: "'Poppins', sans-serif" }}
+          >
+            Why Invest in <span style={{ color: "#C9862b" }}>Mahalaxmi Nagar 51</span>
+          </h2>
+          <p className="text-xs sm:text-sm text-stone-600">
+            Backed by Mahalaxmi Infra&apos;s legacy of 70+ successful projects and 17,000+ satisfied families.
           </p>
         </div>
 
-        {/* Cards */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {reasons.map((item, i) => {
-            const Icon = item.icon
+        {/* 6 Feature Advantage Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {reasons.map((r) => {
+            const Icon = r.icon
             return (
-              <article
-                key={item.title}
-                className="group relative overflow-hidden rounded-3xl p-6 transition-all duration-300 hover:-translate-y-1"
-                style={{
-                  background: "#fff",
-                  border: "1px solid rgba(48,83,74,0.08)",
-                  boxShadow: "0 2px 16px rgba(0,0,0,0.05)",
-                }}
+              <div
+                key={r.title}
+                className="p-5 sm:p-6 rounded-2xl bg-white border border-stone-200 shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
               >
-                {/* Corner decoration */}
-                <div
-                  className="absolute right-0 top-0 h-20 w-20 rounded-bl-[50px] transition-all duration-300 group-hover:opacity-80"
-                  style={{ background: "rgba(201,134,43,0.05)" }}
-                />
-
-                {/* Icon + stat */}
-                <div className="mb-5 flex items-start justify-between">
-                  <div
-                    className="flex h-12 w-12 items-center justify-center rounded-2xl"
-                    style={{ background: "linear-gradient(135deg, #30534A, #3f6f63)" }}
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="w-12 h-12 rounded-xl bg-[#30534A]/8 flex items-center justify-center">
+                      <Icon size={22} className="text-[#C9862b]" />
+                    </div>
+                    <div className="text-right">
+                      <span className="text-base sm:text-lg font-black text-[#1e3831] block" style={{ fontFamily: "'Poppins', sans-serif" }}>
+                        {r.stat}
+                      </span>
+                      <span className="text-[10px] uppercase font-bold text-stone-400">
+                        {r.statLabel}
+                      </span>
+                    </div>
+                  </div>
+                  <h3
+                    className="text-base font-bold text-[#1e3831] mb-2 leading-snug"
+                    style={{ fontFamily: "'Poppins', sans-serif" }}
                   >
-                    <Icon size={20} className="text-white" />
-                  </div>
-                  <div className="text-right">
-                    <p
-                      className="text-2xl font-bold text-[var(--gold)] leading-none"
-                      style={{ fontFamily: "var(--font-display)" }}
-                    >
-                      {item.stat}
-                    </p>
-                    <p className="text-[9px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                      {item.statLabel}
-                    </p>
-                  </div>
+                    {r.title}
+                  </h3>
+                  <p className="text-xs text-stone-600 leading-relaxed">
+                    {r.description}
+                  </p>
                 </div>
-
-                <h3 className="mb-2 text-lg font-bold text-[var(--green)]">{item.title}</h3>
-                <p className="text-sm leading-relaxed text-[var(--text-mid)]">{item.description}</p>
-
-                {/* Hover bar */}
-                <div
-                  className="absolute bottom-0 left-0 h-0.5 rounded-full transition-all duration-500 group-hover:w-full"
-                  style={{
-                    background: "linear-gradient(90deg, var(--gold), var(--green))",
-                    width: "0%",
-                  }}
-                />
-              </article>
+              </div>
             )
           })}
         </div>
+
       </div>
     </section>
   )

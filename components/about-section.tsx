@@ -1,179 +1,147 @@
 "use client"
 
-import { Award, Building2, CheckCircle2, Shield, TrendingUp, Users } from "lucide-react"
+import { useEffect, useState, useRef, useCallback, useMemo } from "react"
+import { Users, Building2, CheckCircle2, TrendingUp, ShieldCheck, Sparkles, Phone, Award } from "lucide-react"
 
-const features = [
-  "Premium Materials",
-  "Expert Craftsmanship",
-  "Quality Assurance",
-  "Timely Delivery",
-  "Value Appreciation",
-  "Modern Architecture",
-]
-
-const stats = [
-  { icon: Building2, value: "70+", label: "Completed Projects" },
-  { icon: Users, value: "17,000+", label: "Happy Families" },
-  { icon: Award, value: "13+", label: "Years Experience" },
-  { icon: TrendingUp, value: "500K+", label: "Sq.Ft Delivered" },
-]
+const TARGETS = { acres: 78, plots: 524, amenities: 30, finance: 90 } as const
+const DURATION = 1800
+const STEPS = 40
 
 export function AboutSection() {
+  const [counters, setCounters] = useState({ acres: 0, plots: 0, amenities: 0, finance: 0 })
+  const sectionRef = useRef<HTMLElement>(null)
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null)
+  const animatedRef = useRef(false)
+
+  const animateCounters = useCallback(() => {
+    if (animatedRef.current) return
+    animatedRef.current = true
+    const interval = DURATION / STEPS
+    let cur = { acres: 0, plots: 0, amenities: 0, finance: 0 }
+    timerRef.current = setInterval(() => {
+      cur.acres     = Math.min(cur.acres + TARGETS.acres / STEPS, TARGETS.acres)
+      cur.plots     = Math.min(cur.plots + TARGETS.plots / STEPS, TARGETS.plots)
+      cur.amenities = Math.min(cur.amenities + TARGETS.amenities / STEPS, TARGETS.amenities)
+      cur.finance   = Math.min(cur.finance + TARGETS.finance / STEPS, TARGETS.finance)
+      setCounters({
+        acres: Math.floor(cur.acres),
+        plots: Math.floor(cur.plots),
+        amenities: Math.floor(cur.amenities),
+        finance: Math.floor(cur.finance),
+      })
+      if (cur.acres >= TARGETS.acres && cur.plots >= TARGETS.plots && cur.amenities >= TARGETS.amenities && cur.finance >= TARGETS.finance) {
+        clearInterval(timerRef.current!)
+        setCounters(TARGETS)
+      }
+    }, interval)
+  }, [])
+
+  useEffect(() => {
+    const el = sectionRef.current
+    if (!el) return
+    const observer = new IntersectionObserver(
+      (entries) => { if (entries[0].isIntersecting) animateCounters() },
+      { threshold: 0.15 }
+    )
+    observer.observe(el)
+    return () => { observer.disconnect(); if (timerRef.current) clearInterval(timerRef.current) }
+  }, [animateCounters])
+
+  const pillars = useMemo(() => [
+    { text: "MahaRERA: PP1190002602003" },
+    { text: "NMRDA Sanctioned Layout" },
+    { text: "100% Clear RL Legal Title" },
+    { text: "Bank Loans Up to 90% (SBI/HDFC)" },
+  ], [])
+
   return (
     <section
       id="about"
-      className="relative overflow-hidden"
-      style={{ background: "linear-gradient(160deg, #f5f2ec 0%, #fff 60%, #f5f2ec 100%)" }}
+      ref={sectionRef}
+      className="py-14 sm:py-20 bg-white border-b border-stone-100"
     >
-      {/* Decorative blob */}
-      <div
-        className="pointer-events-none absolute right-0 top-0 h-[400px] w-[400px] rounded-full opacity-40"
-        style={{ background: "radial-gradient(circle, rgba(201,134,43,0.08) 0%, transparent 70%)" }}
-      />
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
 
-      <div className="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24">
-        {/* Mobile heading */}
-        <div className="mb-8 md:hidden">
-          <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.3em] text-[var(--gold)]">Our Story</p>
-          <h2
-            className="text-4xl font-bold leading-tight text-[var(--text-dark)]"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Building Dreams
-            <br />
-            <em className="not-italic text-[var(--green)]">Since 2012</em>
-          </h2>
-        </div>
+          {/* Left Column: Visual Showcase */}
+          <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg border border-stone-200">
+            <img
+              src="/m51-reception.jpeg"
+              alt="Mahalaxmi Nagar 51 Anaya Community"
+              className="w-full h-64 sm:h-[400px] object-cover"
+              loading="lazy"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+            <div className="absolute bottom-4 left-4 right-4 text-white">
+              <span className="inline-block px-2.5 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold tracking-wider uppercase bg-[#C9862b] text-white mb-1">
+                Developer Showcase
+              </span>
+              <h3 className="text-base sm:text-lg font-bold">
+                Grand Reception &amp; Welcome Lounge
+              </h3>
+              <p className="text-xs text-stone-200">
+                Direct booking with Mahalaxmi Infra · Zero Brokerage
+              </p>
+            </div>
+          </div>
 
-        <div className="grid gap-10 md:grid-cols-2 md:gap-14 md:items-center">
-          {/* Left */}
-          <article>
-            {/* Desktop heading */}
-            <div className="hidden md:block">
-              <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.3em] text-[var(--gold)]">Our Story</p>
-              <h2
-                className="mb-5 text-5xl font-bold leading-tight text-[var(--text-dark)]"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                Building Dreams
-                <br />
-                <em className="not-italic text-[var(--green)]">Since 2012</em>
-              </h2>
+          {/* Right Column: Vision & Trust */}
+          <div>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C9862b]/15 text-[#a86a1a] text-xs font-bold uppercase tracking-wider mb-3">
+              <Sparkles size={13} className="text-[#C9862b]" />
+              THE VISION BEHIND ANAYA
             </div>
 
-            <p className="mb-6 text-base leading-[1.8] text-[var(--text-mid)] md:text-lg">
-              Mahalaxmi Infra is Nagpur&apos;s most trusted name in NMRDA sanctioned and RERA approved residential plots.
-              With 70+ completed projects and 17,000+ families settled, we&apos;ve turned land into lifestyles for over
-              a decade.
+            <h2
+              className="text-2xl sm:text-4xl font-extrabold text-[#1e3831] leading-tight mb-4"
+              style={{ fontFamily: "'Poppins', sans-serif" }}
+            >
+              Nagpur’s Premier <span style={{ color: "#C9862b" }}>Gated Plotted</span> Township
+            </h2>
+
+            <p className="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4">
+              <strong>Mahalaxmi Nagar 51 — Anaya</strong> is an exclusive 78-acre residential plotted development situated at <strong className="text-stone-800">Mouza Sumthana</strong>, directly on the fast-growing Samruddhi Mahamarg Corridor.
             </p>
 
-            {/* Features Grid */}
-            <div className="mb-6 grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {features.map((item) => (
+            <p className="text-xs sm:text-sm text-stone-600 leading-relaxed mb-6">
+              Planned with an emphasis on low-density living, lush green open spaces, wide concrete avenues, and active sports recreation including box cricket &amp; football turfs, a clubhouse, swimming pool, and child daycare. Every plot carries 100% legal compliance with <strong>NMRDA Sanction</strong>, <strong>Clear RL Title</strong>, and <strong>MahaRERA: PP1190002602003</strong>.
+            </p>
+
+            {/* Core Pillars */}
+            <div className="grid grid-cols-2 gap-2 sm:gap-3 mb-6">
+              {pillars.map((item) => (
                 <div
-                  key={item}
-                  className="flex items-center gap-2 rounded-xl px-3 py-2.5"
-                  style={{
-                    background: "rgba(48,83,74,0.05)",
-                    border: "1px solid rgba(48,83,74,0.1)",
-                  }}
+                  key={item.text}
+                  className="flex items-center gap-2 p-2.5 rounded-xl bg-stone-50 border border-stone-200 text-xs font-semibold text-stone-800"
                 >
-                  <div
-                    className="h-1.5 w-1.5 flex-shrink-0 rounded-full"
-                    style={{ background: "var(--gold)" }}
-                  />
-                  <span className="text-xs font-semibold text-[var(--text-dark)]">{item}</span>
+                  <CheckCircle2 size={14} className="text-[#C9862b] shrink-0" />
+                  <span className="truncate">{item.text}</span>
                 </div>
               ))}
             </div>
 
-            {/* Trust Badges */}
-            <div className="flex flex-wrap gap-2">
-              <span
-                className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold text-[var(--green)]"
-                style={{ background: "rgba(48,83,74,0.07)", border: "1px solid rgba(48,83,74,0.15)" }}
-              >
-                <Shield size={12} className="text-[var(--gold)]" /> NMRDA Sanctioned
-              </span>
-              <span
-                className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold text-[var(--green)]"
-                style={{ background: "rgba(48,83,74,0.07)", border: "1px solid rgba(48,83,74,0.15)" }}
-              >
-                <CheckCircle2 size={12} className="text-[var(--gold)]" /> RERA Approved
-              </span>
+            {/* Counters */}
+            <div className="grid grid-cols-4 gap-2 sm:gap-3 pt-2">
+              <div className="p-3 rounded-xl bg-[#30534A]/5 text-center">
+                <div className="text-lg sm:text-2xl font-extrabold text-[#1e3831]">{counters.acres}+</div>
+                <div className="text-[9px] sm:text-[10px] text-stone-600 font-bold uppercase mt-0.5">Acres</div>
+              </div>
+              <div className="p-3 rounded-xl bg-[#30534A]/5 text-center">
+                <div className="text-lg sm:text-2xl font-extrabold text-[#1e3831]">{counters.plots}+</div>
+                <div className="text-[9px] sm:text-[10px] text-stone-600 font-bold uppercase mt-0.5">Plots</div>
+              </div>
+              <div className="p-3 rounded-xl bg-[#30534A]/5 text-center">
+                <div className="text-lg sm:text-2xl font-extrabold text-[#1e3831]">{counters.amenities}+</div>
+                <div className="text-[9px] sm:text-[10px] text-stone-600 font-bold uppercase mt-0.5">Amenities</div>
+              </div>
+              <div className="p-3 rounded-xl bg-[#30534A]/5 text-center">
+                <div className="text-lg sm:text-2xl font-extrabold text-[#1e3831]">{counters.finance}%</div>
+                <div className="text-[9px] sm:text-[10px] text-stone-600 font-bold uppercase mt-0.5">Bank Loan</div>
+              </div>
             </div>
-          </article>
 
-          {/* Right – Stat Cards */}
-          <div className="grid grid-cols-2 gap-3">
-            {stats.map((item, i) => {
-              const Icon = item.icon
-              const isDark = i % 2 === 1
-              return (
-                <div
-                  key={item.label}
-                  className="group relative overflow-hidden rounded-3xl p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-                  style={
-                    isDark
-                      ? {
-                          background: "linear-gradient(135deg, #30534A, #1f3731)",
-                          boxShadow: "0 8px 28px rgba(48,83,74,0.25)",
-                        }
-                      : {
-                          background: "#fff",
-                          border: "1px solid rgba(48,83,74,0.08)",
-                          boxShadow: "0 2px 16px rgba(0,0,0,0.06)",
-                        }
-                  }
-                >
-                  {/* Corner glow */}
-                  <div
-                    className="absolute right-0 top-0 h-12 w-12 rounded-bl-full"
-                    style={{
-                      background: isDark ? "rgba(201,134,43,0.12)" : "rgba(48,83,74,0.04)",
-                    }}
-                  />
-                  <div
-                    className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl"
-                    style={{
-                      background: isDark ? "rgba(255,255,255,0.1)" : "rgba(48,83,74,0.08)",
-                    }}
-                  >
-                    <Icon size={18} className="text-[var(--gold)]" />
-                  </div>
-                  <p
-                    className="text-3xl font-bold text-[var(--gold)] leading-none"
-                    style={{ fontFamily: "var(--font-display)" }}
-                  >
-                    {item.value}
-                  </p>
-                  <p
-                    className="mt-1.5 text-xs font-medium"
-                    style={{ color: isDark ? "rgba(255,255,255,0.55)" : "#999" }}
-                  >
-                    {item.label}
-                  </p>
-                </div>
-              )
-            })}
-
-            {/* RERA Note - full width */}
-            <div
-              className="col-span-2 flex items-center gap-3 rounded-2xl px-4 py-3"
-              style={{
-                background: "rgba(201,134,43,0.06)",
-                border: "1px solid rgba(201,134,43,0.18)",
-              }}
-            >
-              <div
-                className="h-2 w-2 flex-shrink-0 rounded-full"
-                style={{ background: "var(--gold)", boxShadow: "0 0 6px rgba(201,134,43,0.6)" }}
-              />
-              <p className="text-xs font-semibold text-[#8a5a1a]">
-                MAHA RERA No. A50500044725 · Legal Clear · Bank Approved
-              </p>
-            </div>
           </div>
+
         </div>
       </div>
     </section>

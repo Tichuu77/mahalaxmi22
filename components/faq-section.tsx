@@ -1,121 +1,133 @@
 "use client"
 
-import { useState } from "react"
-import { ChevronDown, MessageCircle } from "lucide-react"
+import { useState, useCallback } from "react"
+import { ChevronDown, Sparkles, Phone, MessageSquare } from "lucide-react"
 
 const faqs = [
-  { question: "What does NMRDA sanctioned mean?", answer: "NMRDA sanctioned means the layout has government approval for residential development — ensuring full legal compliance and buyer protection." },
-  { question: "Is bank loan available on your plots?", answer: "Yes. Our projects are eligible for up to 90% bank finance with major nationalized banks, making ownership accessible to all." },
-  { question: "What is RERA and why does it matter?", answer: "RERA protects buyers with transparency and accountability. Our MAHA RERA number is A50500044725 — verifiable at maharera.mahaonline.gov.in." },
-  { question: "How do I book a site visit?", answer: "Call +91 9322987615, message us on WhatsApp, or fill the contact form. Our team responds within 30 minutes during business hours." },
-  { question: "What is the starting price of plots?", answer: "Plots start from ₹22 Lakh depending on location, plot size, and project stage. EMI options available." },
+  {
+    id: 1,
+    question: "Where is Mahalaxmi Nagar 51 (Anaya) located?",
+    answer: "Mahalaxmi Nagar 51 Anaya is located at Mouza Sumthana, Nagpur. It directly touches the Samruddhi Mahamarg Expressway Interchange, just 7 minutes from MIHAN SEZ (Infosys, TCS, Tech Mahindra), 8 minutes from AIIMS & NCI Nagpur, and 5 minutes from D-Mart.",
+  },
+  {
+    id: 2,
+    question: "What is the RERA and NMRDA approval status?",
+    answer: "The project is 100% legally approved and sanctioned by NMRDA (Nagpur Metropolitan Region Development Authority) with clear RL sanctions. Registered under MahaRERA with Project Registration No: PP1190002602003.",
+  },
+  {
+    id: 3,
+    question: "What plot sizes are available in Mahalaxmi Nagar 51?",
+    answer: "Anaya offers plot sizes from 1,130 sq.ft. up to 5,000 sq.ft. (including 1,130, 1,250, 1,500, 1,800, 2,400, and 5,000 sq.ft). Options include Executive Villa Plots, Central Park-Facing Boulevard Plots, and Dual-Frontage Royal Estate Corner Plots.",
+  },
+  {
+    id: 4,
+    question: "What is the price range and booking token amount?",
+    answer: "Residential plots start from ₹35.4 Lakh* onwards, depending on plot size, location, and facing. Booking tokens start from ₹51,000, with structured payment stages linked to bank loan disbursements.",
+  },
+  {
+    id: 5,
+    question: "Is bank loan finance available?",
+    answer: "Yes, up to 85% to 90% bank loan financing is sanctioned and available from leading nationalized and private banks including SBI, HDFC, ICICI, Bank of Baroda, and Axis Bank.",
+  },
+  {
+    id: 6,
+    question: "What amenities are provided in the township?",
+    answer: "Anaya features 30+ modern lifestyle amenities including a Grand Clubhouse, Olympic-length Swimming Pool, Floodlit Football & Box Cricket Sports Turfs, Gymnasium, Children's Play Area, Daycare Crèche, Cement Concrete Roads (9m, 12m, 18m), Underground Electrification, and 24/7 Gated Security.",
+  },
+  {
+    id: 7,
+    question: "How can I book a free site visit?",
+    answer: "You can connect directly with representative Parmanand Bopche by calling +91 9822942446 or messaging on WhatsApp. Complimentary pickup and drop site visits are arranged 7 days a week across Nagpur.",
+  },
 ]
 
-export default function FAQSection() {
-  const [open, setOpen] = useState<number | null>(0)
+export function FAQSection() {
+  const [openId, setOpenId] = useState<number | null>(1)
+
+  const toggle = useCallback((id: number) => {
+    setOpenId((prev) => (prev === id ? null : id))
+  }, [])
 
   return (
-    <section
-      id="faq"
-      className="relative overflow-hidden"
-      style={{ background: "#fff" }}
-    >
-      <div className="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24">
-        {/* Header */}
-        <div className="mb-10">
-          <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.3em] text-[var(--gold)]">
-            FAQs
-          </p>
+    <section id="faq" className="py-14 sm:py-20 bg-stone-50 border-b border-stone-100">
+      <div className="max-w-[900px] mx-auto px-4 sm:px-6 lg:px-8">
+
+        {/* Section Header */}
+        <div className="text-center max-w-2xl mx-auto mb-10">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C9862b]/15 text-[#a86a1a] text-xs font-bold uppercase tracking-wider mb-2">
+            <Sparkles size={12} className="text-[#C9862b]" />
+            FREQUENTLY ASKED QUESTIONS
+          </div>
           <h2
-            className="text-4xl font-bold leading-tight text-[var(--text-dark)] md:text-5xl"
-            style={{ fontFamily: "var(--font-display)" }}
+            className="text-2xl sm:text-4xl font-extrabold text-[#1e3831] leading-tight mb-2"
+            style={{ fontFamily: "'Poppins', sans-serif" }}
           >
-            Frequently Asked{" "}
-            <em className="not-italic text-[var(--green)]">Questions</em>
+            Clear Answers &amp; <span style={{ color: "#C9862b" }}>Transparency</span>
           </h2>
+          <p className="text-xs sm:text-sm text-stone-600">
+            Verified information on project approvals, plot sizes, pricing, and bank financing.
+          </p>
         </div>
 
-        <div className="grid gap-5 lg:grid-cols-[1.3fr_0.7fr]">
-          {/* Accordion */}
-          <div className="flex flex-col gap-3">
-            {faqs.map((item, i) => (
-              <article
-                key={item.question}
-                className="overflow-hidden rounded-2xl transition-all duration-200"
-                style={{
-                  border: open === i
-                    ? "1px solid rgba(48,83,74,0.25)"
-                    : "1px solid rgba(48,83,74,0.1)",
-                  background: open === i ? "rgba(48,83,74,0.03)" : "#fff",
-                }}
+        {/* Accordion */}
+        <div className="space-y-3 mb-10">
+          {faqs.map((f) => {
+            const isOpen = openId === f.id
+            return (
+              <div
+                key={f.id}
+                className="rounded-2xl border border-stone-200 bg-white overflow-hidden shadow-2xs transition-colors"
               >
                 <button
-                  onClick={() => setOpen(open === i ? null : i)}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-bold text-[var(--green)]"
+                  onClick={() => toggle(f.id)}
+                  className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-stone-50/50 transition-colors"
                 >
-                  <span className="text-sm">{item.question}</span>
-                  <ChevronDown
-                    size={16}
-                    className={`flex-shrink-0 text-[var(--gold)] transition-transform duration-300 ${
-                      open === i ? "rotate-180" : ""
-                    }`}
-                  />
+                  <span className="text-sm sm:text-base font-bold text-[#1e3831]">
+                    {f.question}
+                  </span>
+                  <div
+                    className={`w-7 h-7 rounded-full bg-[#30534A]/8 flex items-center justify-center shrink-0 text-[#C9862b] transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
+                  >
+                    <ChevronDown size={16} />
+                  </div>
                 </button>
-                {open === i && (
-                  <p className="px-5 pb-5 text-sm leading-relaxed text-[var(--text-mid)]">
-                    {item.answer}
-                  </p>
+
+                {isOpen && (
+                  <div className="px-4 sm:px-5 pb-5 text-xs sm:text-sm text-stone-600 leading-relaxed border-t border-stone-100 pt-3">
+                    {f.answer}
+                  </div>
                 )}
-              </article>
-            ))}
-          </div>
-
-          {/* Help aside */}
-          <aside
-            className="relative overflow-hidden rounded-3xl p-6 text-white"
-            style={{
-              background: "linear-gradient(135deg, #30534A, #1f3731)",
-              boxShadow: "0 12px 40px rgba(48,83,74,0.3)",
-            }}
-          >
-            {/* Decorative */}
-            <div
-              className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full"
-              style={{ background: "rgba(201,134,43,0.1)" }}
-            />
-
-            <h3
-              className="relative mb-2 text-2xl font-bold"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              Still have questions?
-            </h3>
-            <p className="relative mb-5 text-sm text-white/70 leading-relaxed">
-              Chat with us on WhatsApp — we usually respond within minutes.
-            </p>
-
-            <a
-              href="https://wa.me/919822942446"
-              target="_blank"
-              className="relative mb-6 inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-3 text-sm font-bold text-[var(--green)] shadow-lg transition hover:shadow-xl"
-            >
-              <MessageCircle size={16} /> Chat on WhatsApp
-            </a>
-
-            <div className="relative space-y-2 border-t border-white/10 pt-5">
-              {[
-                ["🏆", "70+ Completed Projects"],
-                ["👨‍👩‍👧", "17K+ Happy Families"],
-                ["📋", "100% RERA Approved"],
-                ["🏦", "Up to 90% Bank Finance"],
-              ].map(([emoji, text]) => (
-                <div key={text} className="flex items-center gap-2 text-sm text-white/70">
-                  <span>{emoji}</span> {text}
-                </div>
-              ))}
-            </div>
-          </aside>
+              </div>
+            )
+          })}
         </div>
+
+        {/* Bottom Help Box */}
+        <div className="p-5 sm:p-6 rounded-2xl bg-white border border-stone-200 text-center flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="text-left">
+            <h4 className="text-sm font-bold text-[#1e3831]">Still have questions?</h4>
+            <p className="text-xs text-stone-500">Speak directly with our official developer sales desk.</p>
+          </div>
+          <div className="flex items-center gap-2">
+            <a
+              href="tel:+919822942446"
+              className="px-4 py-2 rounded-xl bg-[#1e3831] text-white text-xs font-bold hover:bg-[#284a42] transition-colors flex items-center gap-1.5"
+            >
+              <Phone size={13} className="text-[#C9862b]" />
+              Call (+91 9822942446)
+            </a>
+            <a
+              href="https://wa.me/919822942446?text=Hi%2C%20I%20have%20a%20question%20regarding%20Mahalaxmi%20Nagar%2051%20Anaya."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-4 py-2 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-800 text-xs font-bold hover:bg-emerald-100 transition-colors flex items-center gap-1.5"
+            >
+              <MessageSquare size={13} className="text-emerald-600" />
+              WhatsApp
+            </a>
+          </div>
+        </div>
+
       </div>
     </section>
   )

@@ -1,121 +1,162 @@
-"use client"
+'use client'
 
-import { Mail, MapPin, Phone, ArrowUpRight } from "lucide-react"
+import { Mail, Phone, MapPin, Facebook, Instagram, ShieldCheck } from "lucide-react"
+import { memo } from "react"
 
-export function Footer() {
-  const links = [
-    ["#about", "About Us"],
-    ["#amenities", "Amenities"],
-    ["#projects", "Our Projects"],
-    ["#gallery", "Gallery"],
-    ["#user-guide", "How It Works"],
-    ["#testimonials", "Reviews"],
-    ["#faq", "FAQ"],
-    ["#contact", "Contact Us"],
-  ]
+const navLinks = [
+  { href: "#about",          label: "About Anaya"       },
+  { href: "#projects",       label: "Plot Layouts"      },
+  { href: "#amenities",      label: "30+ Amenities"     },
+  { href: "#location",       label: "Location & Transit"},
+  { href: "#other-projects", label: "Ongoing Projects"  },
+]
 
+const resourceLinks = [
+  { href: "#gallery",      label: "Township Gallery" },
+  { href: "#why-choose-us",label: "Why Invest"       },
+  { href: "#faq",          label: "Township FAQs"    },
+  { href: "#contact",      label: "Contact Executive"},
+]
+
+const CURRENT_YEAR = new Date().getFullYear()
+
+export const Footer = memo(function Footer() {
   return (
-    <footer
-      className="relative overflow-hidden"
-      style={{ background: "linear-gradient(170deg, #091210 0%, #0d1a16 100%)" }}
-    >
-      {/* Glow */}
-      <div
-        className="pointer-events-none absolute right-0 top-0 h-[400px] w-[400px] rounded-full opacity-30"
-        style={{ background: "radial-gradient(circle, rgba(201,134,43,0.1), transparent 70%)" }}
-      />
+    <footer className="bg-[#12221d] text-white pt-12 pb-24 md:pb-12 border-t border-stone-800">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
 
-      <div className="relative mx-auto max-w-7xl px-4 py-14 md:px-8">
-        <div className="grid gap-10 md:grid-cols-3">
-          {/* Brand */}
+        {/* Top Info Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.4fr] gap-8 mb-10">
+
+          {/* Brand & Project Info */}
           <div>
-            <div className="mb-4 flex items-center gap-3">
+            <div className="flex items-center gap-3 mb-3">
               <img
-                src="/Malaxmi-Final-Logo-1.png"
-                alt="Mahalaxmi Infra"
-                className="h-15 w-15 rounded-xl object-cover"
-                style={{ boxShadow: "0 0 0 1px rgba(201,134,43,0.3)" }}
+                src="/Malaxmi-Final-Logo.-2png.png"
+                alt="Mahalaxmi Infra Logo"
+                className="w-11 h-11 object-contain"
+                width={44}
+                height={44}
               />
               <div>
-                <p className="text-sm font-bold text-white">Mahalaxmi Infra</p>
-                <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[var(--gold)]">RERA Approved</p>
+                <span className="block text-base font-extrabold text-white tracking-tight">
+                  MAHALAXMI INFRA
+                </span>
+                <span className="block text-[9px] font-bold text-[#C9862b] uppercase tracking-wider">
+                  A TRADITION OF TRUST
+                </span>
               </div>
             </div>
-            <p className="mb-5 text-sm leading-[1.8] text-white/50">
-              Nagpur&apos;s trusted name in NMRDA sanctioned, RERA approved residential plots. Building landmarks
-              since 2012.
+
+            <p className="text-xs text-stone-300 leading-relaxed mb-4 max-w-sm">
+              Developing <strong>Mahalaxmi Nagar 51 (Anaya)</strong> — premier 78-acre residential plotted township at Mouza Sumthana, touching Samruddhi Mahamarg Corridor, Nagpur.
             </p>
-            <div className="space-y-2">
-              <p className="text-sm font-bold text-white">PARMANAND BOPCHE</p>
-              <a href="tel:+919822942446" className="flex items-center gap-2 text-xs text-white/50 hover:text-[var(--gold)] transition">
-                <Phone size={11} /> +91 9822942446
-              </a>
-              <a href="mailto:pbopche70@gmail.com" className="flex items-center gap-2 text-xs text-white/50 hover:text-[var(--gold)] transition">
-                <Mail size={11} /> pbopche70@gmail.com
-              </a>
-              <div className="flex items-start gap-2 text-xs text-white/50">
-                <MapPin size={11} className="mt-0.5 flex-shrink-0" />
-                Flat 103/104, Laxmivihar Apartment, Wardha Road, Nagpur 440025
+
+            <div className="space-y-1.5 text-[11px] text-stone-300">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10">
+                <ShieldCheck size={12} className="text-[#C9862b]" />
+                <span>Project MahaRERA: <strong>PP1190002602003</strong></span>
+              </div>
+              <br />
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10">
+                <ShieldCheck size={12} className="text-[#C9862b]" />
+                <span>Agent MahaRERA: <strong>A50500003615</strong></span>
               </div>
             </div>
           </div>
 
-          {/* Links */}
+          {/* Township Links */}
           <div>
-            <p className="mb-4 text-[9px] font-bold uppercase tracking-[0.3em] text-[var(--gold)]">Quick Links</p>
-            <div className="grid grid-cols-2 gap-y-2 gap-x-3">
-              {links.map(([href, label]) => (
-                <a
-                  key={href}
-                  href={href}
-                  className="flex items-center gap-1.5 text-xs text-white/50 transition hover:text-white"
-                >
-                  <ArrowUpRight size={9} className="flex-shrink-0 text-[var(--gold)]" /> {label}
-                </a>
+            <h4 className="text-xs font-bold uppercase tracking-wider text-[#C9862b] mb-3">
+              Township
+            </h4>
+            <ul className="space-y-2 text-xs text-stone-300">
+              {navLinks.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} className="hover:text-[#C9862b] transition-colors">{l.label}</a>
+                </li>
               ))}
+            </ul>
+          </div>
+
+          {/* Resources */}
+          <div>
+            <h4 className="text-xs font-bold uppercase tracking-wider text-[#C9862b] mb-3">
+              Quick Links
+            </h4>
+            <ul className="space-y-2 text-xs text-stone-300">
+              {resourceLinks.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} className="hover:text-[#C9862b] transition-colors">{l.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact Details */}
+          <div>
+            <h4 className="text-xs font-bold uppercase tracking-wider text-[#C9862b] mb-2">
+              Sales Desk
+            </h4>
+            <p className="text-sm font-bold text-white mb-0.5">PARMANAND BOPCHE</p>
+            <p className="text-[11px] text-[#C9862b] mb-3">Founder &amp; Representative · MahaRERA: A50500003615</p>
+
+            <ul className="space-y-2 text-xs text-stone-300">
+              <li>
+                <a href="tel:+919822942446" className="flex items-center gap-2 hover:text-[#C9862b] transition-colors">
+                  <Phone size={13} className="text-[#C9862b]" />
+                  <span>+91 9822942446</span>
+                </a>
+              </li>
+              <li>
+                <a href="mailto:pbopche70@gmail.com" className="flex items-center gap-2 hover:text-[#C9862b] transition-colors truncate">
+                  <Mail size={13} className="text-[#C9862b]" />
+                  <span className="truncate">pbopche70@gmail.com</span>
+                </a>
+              </li>
+              <li className="flex items-start gap-2">
+                <MapPin size={13} className="text-[#C9862b] mt-0.5 shrink-0" />
+                <span className="leading-snug">Flat 103/104, Laxmivihar Apartment, Wardha Road, Somalwada, Nagpur 440025</span>
+              </li>
+            </ul>
+
+            <div className="flex items-center gap-3 mt-4 pt-4 border-t border-white/10">
+              <a
+                href="https://www.facebook.com/share/18PdfPMute/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#C9862b] flex items-center justify-center text-white transition-colors"
+                aria-label="Facebook Page"
+              >
+                <Facebook size={14} />
+              </a>
+              <a
+                href="https://www.instagram.com/mahalaxmiinfra_ak"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#C9862b] flex items-center justify-center text-white transition-colors"
+                aria-label="Instagram Page"
+              >
+                <Instagram size={14} />
+              </a>
             </div>
           </div>
 
-          {/* CTA Box */}
-          <div
-            className="relative overflow-hidden rounded-3xl p-6"
-            style={{
-              background: "rgba(255,255,255,0.04)",
-              border: "1px solid rgba(201,134,43,0.15)",
-            }}
-          >
-            <p className="mb-2 text-[9px] font-bold uppercase tracking-[0.3em] text-[var(--gold)]">Book a Free Visit</p>
-            <p className="mb-1 text-lg font-bold text-white" style={{ fontFamily: "var(--font-display)" }}>
-              Explore Your Dream Plot Today
-            </p>
-            <p className="mb-5 text-xs text-white/50 leading-relaxed">
-              Site visits available 7 days a week. Our team will guide you through every option.
-            </p>
-            <a
-              href="#contact"
-              className="flex w-full items-center justify-center gap-2 rounded-2xl py-3 text-sm font-bold text-white transition hover:opacity-90"
-              style={{ background: "var(--gold)", boxShadow: "0 4px 14px rgba(201,134,43,0.35)" }}
-            >
-              Book Your Visit
-            </a>
-            <div
-              className="mt-4 rounded-2xl px-3 py-2 text-center text-[9px] font-semibold tracking-widest text-white/30"
-              style={{ border: "1px solid rgba(255,255,255,0.07)" }}
-            >
-              A50500003615 · NMRDA · RERA · ISO
-            </div>
-          </div>
         </div>
 
-        {/* Bottom bar */}
-        <div
-          className="mt-10 flex flex-col items-center justify-between gap-3 border-t pt-6 text-center md:flex-row md:text-left"
-          style={{ borderColor: "rgba(255,255,255,0.07)" }}
-        >
-          <p className="text-[10px] text-white/25">© {new Date().getFullYear()} Mahalaxmi Infra. All rights reserved.</p>
-          <p className="text-[10px] text-white/20">NMRDA Sanctioned · RERA Certified · Bank Approved</p>
+        {/* Bottom Disclaimer */}
+        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-stone-300 text-center sm:text-left">
+          <p>
+            &copy; {CURRENT_YEAR} Mahalaxmi Infra. All rights reserved. MahaRERA PP1190002602003 · A50500003615.
+          </p>
+          <p className="text-stone-300">
+            Mouza Sumthana, Touching Samruddhi Mahamarg Corridor, Nagpur.
+          </p>
         </div>
+
       </div>
     </footer>
   )
-}
+})
+
+Footer.displayName = "Footer"
