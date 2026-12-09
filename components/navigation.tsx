@@ -1,41 +1,9 @@
 "use client"
 
-import { useState, useCallback, memo } from "react"
-import { Menu, X, Phone, ShieldCheck, Calendar } from "lucide-react"
+import { Phone, ShieldCheck, Calendar } from "lucide-react"
 import Link from "next/link"
 
-const navLinks = [
-  { href: "#about",         label: "About"         },
-  { href: "#projects",      label: "Plots"         },
-  { href: "#amenities",     label: "Amenities"     },
-  { href: "#location",      label: "Location"      },
-  { href: "#other-projects",label: "Projects"      },
-  { href: "#gallery",       label: "Gallery"       },
-  { href: "#faq",           label: "FAQs"          },
-  { href: "#contact",       label: "Contact"       },
-]
-
-const DesktopLinks = memo(function DesktopLinks() {
-  return (
-    <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
-      {navLinks.map((link) => (
-        <a
-          key={link.href}
-          href={link.href}
-          className="text-stone-700 hover:text-[#C9862b] font-semibold text-xs xl:text-sm py-1.5 px-2.5 rounded-md transition-colors"
-        >
-          {link.label}
-        </a>
-      ))}
-    </nav>
-  )
-})
-
 export function Navigation() {
-  const [isOpen, setIsOpen] = useState(false)
-  const toggle = useCallback(() => setIsOpen((prev) => !prev), [])
-  const closeMenu = useCallback(() => setIsOpen(false), [])
-
   return (
     <header className="fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/80 shadow-xs">
 
@@ -88,14 +56,21 @@ export function Navigation() {
             </div>
           </Link>
 
-          {/* Desktop Navigation Links */}
-          <DesktopLinks />
+          {/* Right Action Buttons (Menus removed as requested) */}
+          <div className="flex items-center gap-2 sm:gap-3">
+            <a
+              href="tel:+919822942446"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-stone-200 bg-stone-50 hover:border-[#C9862b] text-[#1e3831] font-bold text-xs transition-colors"
+              aria-label="Call Sales Desk"
+            >
+              <Phone size={13} className="text-[#C9862b]" />
+              <span className="hidden sm:inline">+91 9822942446</span>
+              <span className="sm:hidden">Call</span>
+            </a>
 
-          {/* Right Action Button */}
-          <div className="hidden lg:flex items-center gap-3">
             <a
               href="#contact"
-              className="px-4 py-2.5 rounded-xl text-white font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-md hover:shadow-lg flex items-center gap-1.5 active:scale-95"
+              className="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-white font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-md hover:shadow-lg flex items-center gap-1.5 active:scale-95"
               style={{
                 background: "linear-gradient(135deg, #C9862b 0%, #a86a1a 100%)",
                 fontFamily: "'Poppins', sans-serif",
@@ -106,55 +81,8 @@ export function Navigation() {
             </a>
           </div>
 
-          {/* Mobile Menu Button */}
-          <div className="flex items-center gap-2 lg:hidden">
-            <a
-              href="tel:+919822942446"
-              className="w-9 h-9 rounded-full bg-[#30534A]/8 flex items-center justify-center text-[#C9862b]"
-              aria-label="Call Sales"
-            >
-              <Phone size={16} />
-            </a>
-            <button
-              onClick={toggle}
-              className="p-2 rounded-lg text-stone-700 hover:text-[#C9862b] focus:outline-hidden cursor-pointer"
-              aria-label="Toggle Navigation Menu"
-            >
-              {isOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
-
         </div>
       </div>
-
-      {/* Mobile Drawer */}
-      {isOpen && (
-        <div className="lg:hidden bg-white border-t border-stone-200 px-4 pt-3 pb-6 space-y-3 animate-in fade-in slide-in-from-top-2 duration-200 shadow-xl">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={closeMenu}
-              className="block text-stone-800 hover:text-[#C9862b] font-semibold text-sm py-2 px-3 rounded-lg hover:bg-stone-50 transition-colors"
-            >
-              {link.label}
-            </a>
-          ))}
-          <div className="pt-2 border-t border-stone-100 flex flex-col gap-2">
-            <a
-              href="#contact"
-              onClick={closeMenu}
-              className="w-full py-3 rounded-xl text-white font-bold text-xs uppercase tracking-wider text-center flex items-center justify-center gap-2 shadow-md"
-              style={{
-                background: "linear-gradient(135deg, #C9862b 0%, #a86a1a 100%)",
-              }}
-            >
-              <Calendar size={14} />
-              <span>Book Site Visit</span>
-            </a>
-          </div>
-        </div>
-      )}
     </header>
   )
 }
