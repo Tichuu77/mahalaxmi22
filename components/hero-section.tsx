@@ -1,15 +1,9 @@
 "use client"
 
-import { useEffect, useState, useCallback, useRef } from "react"
+import { useEffect, useState, useCallback } from "react"
 import { useRouter } from "next/navigation"
 import { ArrowRight, MapPin, ShieldCheck, Sparkles, Compass, Phone, MessageSquare, CheckCircle2, Send } from "lucide-react"
-import {
-  normalizePhone10,
-  isBlockedOrFakePhone10,
-  hasSubmittedThisPhone,
-  recordSubmittedPhone,
-  validateFillDuration,
-} from "@/lib/form-protection"
+import { normalizePhone10, isBlockedOrFakePhone10, recordSubmittedPhone } from "@/lib/form-protection"
 
 const TOWNSHIP_SPECS = [
   { value: "78+",  unit: "Acres",  label: "Township" },
@@ -18,8 +12,7 @@ const TOWNSHIP_SPECS = [
   { value: "90%",  unit: "Loan",   label: "Financing" },
 ]
 
-const COOLDOWN_MS = 12 * 60 * 60 * 1000
-type SubmitStatus = "idle" | "error" | "rateLimit" | "spam" | "timing" | "phone" | "duplicatePhone"
+type SubmitStatus = "idle" | "error" | "name" | "phone"
 
 export function HeroSection() {
   const router = useRouter()
@@ -31,17 +24,9 @@ export function HeroSection() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState<SubmitStatus>("idle")
 
-  const formStartedAtRef = useRef<number | null>(null)
-  const humanRef = useRef(false)
-
   useEffect(() => {
     const raf = requestAnimationFrame(() => setIsLoaded(true))
     return () => cancelAnimationFrame(raf)
-  }, [])
-
-  const markInteracted = useCallback(() => {
-    if (formStartedAtRef.current === null) formStartedAtRef.current = Date.now()
-    humanRef.current = true
   }, [])
 
   const scrollTo = useCallback((id: string) => {
@@ -52,31 +37,19 @@ export function HeroSection() {
   const scrollToProjects = useCallback(() => scrollTo("projects"), [scrollTo])
 
   const handleMobileChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    markInteracted()
     const raw = e.target.value.replace(/\D/g, "").slice(0, 10)
     setMobile(raw)
     if (submitStatus !== "idle") setSubmitStatus("idle")
-  }, [markInteracted, submitStatus])
+  }, [submitStatus])
 
   const handleSubmit = useCallback(async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
 
-    if (typeof window !== "undefined") {
-      const alreadySubmitted = localStorage.getItem("formSubmitted") === "true"
-      const submittedAt = parseInt(localStorage.getItem("formSubmittedAt") || "0", 10)
-      if (alreadySubmitted && Date.now() - submittedAt < COOLDOWN_MS) {
-        setSubmitStatus("rateLimit")
-        return
-      }
-    }
+    if (honeypot.trim() !== "") return
 
-    if (honeypot.trim() !== "") {
-      setSubmitStatus("spam")
-      return
-    }
-
-    if (!humanRef.current || !validateFillDuration(formStartedAtRef.current)) {
-      setSubmitStatus("timing")
+    const trimmedName = name.trim()
+    if (!trimmedName) {
+      setSubmitStatus("name")
       return
     }
 
@@ -86,20 +59,16 @@ export function HeroSection() {
       return
     }
 
-    if (hasSubmittedThisPhone(phone10)) {
-      setSubmitStatus("duplicatePhone")
-      return
-    }
-
     setIsSubmitting(true)
+    setSubmitStatus("idle")
     try {
       const formData = new FormData()
       formData.append("access_key", "7a6bc102-dcc3-4f79-a088-0a0f5bd21923")
-      formData.append("name", name.trim())
+      formData.append("name", trimmedName)
       formData.append("subject", `New Inquiry: Mahalaxmi Nagar 51 (${plotCategory}) - Hero Form`)
       formData.append(
         "message",
-        `Name: ${name.trim()}\nMobile: ${phone10}\nPlot Category: ${plotCategory}\nSource: Hero Section Form\nAssigned Desk: Parmanand Bopche (+91 9822942446)`
+        `Name: ${trimmedName}\nMobile: ${phone10}\nPlot Category: ${plotCategory}\nSource: Hero Section Form\nAssigned Desk: Parmanand Bopche (+91 9822942446)`
       )
 
       const res = await fetch("https://api.web3forms.com/submit", {
@@ -331,8 +300,8 @@ export function HeroSection() {
                     placeholder="e.g. Ramesh Sharma"
                     value={name}
                     onChange={(e) => {
-                      markInteracted()
                       setName(e.target.value)
+                      if (submitStatus !== "idle") setSubmitStatus("idle")
                     }}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:border-[#C9862b] focus:ring-1 focus:ring-[#C9862b] text-xs sm:text-sm outline-hidden transition-all bg-stone-50/60"
                   />
@@ -367,7 +336,6 @@ export function HeroSection() {
                     name="plotCategory"
                     value={plotCategory}
                     onChange={(e) => {
-                      markInteracted()
                       setPlotCategory(e.target.value)
                     }}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:border-[#C9862b] focus:ring-1 focus:ring-[#C9862b] text-xs sm:text-sm outline-hidden transition-all bg-stone-50/60"
@@ -387,24 +355,14 @@ export function HeroSection() {
                   </select>
                 </div>
 
+                {submitStatus === "name" && (
+                  <div className="p-2.5 rounded-xl bg-red-50 text-red-700 text-xs">
+                    Please enter your full name.
+                  </div>
+                )}
                 {submitStatus === "phone" && (
                   <div className="p-2.5 rounded-xl bg-red-50 text-red-700 text-xs">
                     Please enter a valid 10-digit Indian mobile number.
-                  </div>
-                )}
-                {submitStatus === "duplicatePhone" && (
-                  <div className="p-2.5 rounded-xl bg-amber-50 text-amber-800 text-xs">
-                    This phone number has already been registered recently.
-                  </div>
-                )}
-                {submitStatus === "rateLimit" && (
-                  <div className="p-2.5 rounded-xl bg-amber-50 text-amber-800 text-xs">
-                    Inquiry already received. Our desk will contact you shortly.
-                  </div>
-                )}
-                {submitStatus === "timing" && (
-                  <div className="p-2.5 rounded-xl bg-amber-50 text-amber-800 text-xs">
-                    Please take a moment to fill in your details and try again.
                   </div>
                 )}
                 {submitStatus === "error" && (

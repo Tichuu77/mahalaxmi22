@@ -69,7 +69,7 @@ export function ContactPopup() {
       formData.append("subject", `New Inquiry: Mahalaxmi Nagar 51 (${plotCategory}) - Quick Popup`)
       formData.append(
         "message",
-        `Name: ${trimmedName}\nMobile: ${phone10}\nPlot Category: ${plotCategory}\nSource: Auto Interactive Popup`
+        `Name: ${trimmedName}\nMobile: ${phone10}\nPlot Category: ${plotCategory}\nSource: Auto Interactive Popup\nAssigned Desk: Parmanand Bopche (+91 9822942446)`
       )
 
       const res = await fetch("https://api.web3forms.com/submit", {
@@ -84,6 +84,7 @@ export function ContactPopup() {
         if (typeof window !== "undefined") {
           localStorage.setItem("formSubmitted", "true")
           localStorage.setItem("formSubmittedAt", Date.now().toString())
+          sessionStorage.setItem("hideContactPopupOnce", "true")
         }
         setIsOpen(false)
         router.push("/thank-you")

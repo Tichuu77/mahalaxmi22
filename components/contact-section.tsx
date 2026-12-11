@@ -1,20 +1,13 @@
 "use client"
 
-import { useState, useCallback, memo, useRef } from "react"
+import { useState, useCallback } from "react"
 import { useRouter } from "next/navigation"
-import { Mail, Phone, MapPin, Send, CheckCircle, ShieldCheck, UserCheck, MessageSquare, Calendar } from "lucide-react"
-import {
-  normalizePhone10,
-  isBlockedOrFakePhone10,
-  hasSubmittedThisPhone,
-  recordSubmittedPhone,
-  validateFillDuration,
-} from "@/lib/form-protection"
+import { Phone, Send, ShieldCheck, MessageSquare } from "lucide-react"
+import { normalizePhone10, isBlockedOrFakePhone10, recordSubmittedPhone } from "@/lib/form-protection"
 
 type FormState = { name: string; mobile: string; plotCategory: string; visitDate: string }
 const EMPTY_FORM: FormState = { name: "", mobile: "", plotCategory: "Executive Villa Plot (1,130 - 1,500 Sq.Ft)", visitDate: "" }
-const COOLDOWN_MS = 12 * 60 * 60 * 1000
-type SubmitStatus = "idle" | "error" | "rateLimit" | "spam" | "timing" | "interaction" | "phone" | "duplicatePhone"
+type SubmitStatus = "idle" | "error" | "name" | "phone"
 
 export default function ContactSection() {
   const router = useRouter()
@@ -23,78 +16,47 @@ export default function ContactSection() {
   const [submitStatus, setSubmitStatus] = useState<SubmitStatus>("idle")
   const [honeypot, setHoneypot] = useState("")
 
-  const formStartedAtRef = useRef<number | null>(null)
-  const humanRef = useRef(false)
-
-  const markFormStarted = useCallback(() => {
-    if (formStartedAtRef.current === null) formStartedAtRef.current = Date.now()
-  }, [])
-
-  const markHuman = useCallback(() => {
-    humanRef.current = true
-  }, [])
-
   const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    markFormStarted()
-    markHuman()
     const { name, value } = e.target
     setFormState(prev => ({ ...prev, [name]: value }))
-  }, [markFormStarted, markHuman])
+    setSubmitStatus("idle")
+  }, [])
 
   const handleMobileChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    markFormStarted()
-    markHuman()
     const raw = e.target.value.replace(/\D/g, "").slice(0, 10)
     setFormState(prev => ({ ...prev, mobile: raw }))
-  }, [markFormStarted, markHuman])
+    setSubmitStatus("idle")
+  }, [])
 
   const handleSubmit = useCallback(async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
 
-    if (typeof window !== "undefined") {
-      const alreadySubmitted = localStorage.getItem("formSubmitted") === "true"
-      const submittedAt = parseInt(localStorage.getItem("formSubmittedAt") || "0", 10)
-      if (alreadySubmitted && Date.now() - submittedAt < COOLDOWN_MS) {
-        setSubmitStatus("rateLimit")
-        return
-      }
-    }
-
-    if (honeypot.trim() !== "") {
-      setSubmitStatus("spam")
-      return
-    }
-
-    if (!humanRef.current || !validateFillDuration(formStartedAtRef.current)) {
-      setSubmitStatus("timing")
-      return
-    }
+    if (honeypot.trim() !== "") return
 
     const { name, mobile, plotCategory, visitDate } = formState
-    const phone10 = normalizePhone10(mobile)
-
-    if (isBlockedOrFakePhone10(phone10)) {
-      setSubmitStatus("phone")
-      setTimeout(() => setSubmitStatus("idle"), 4000)
+    const trimmedName = name.trim()
+    if (!trimmedName) {
+      setSubmitStatus("name")
       return
     }
 
-    if (hasSubmittedThisPhone(phone10)) {
-      setSubmitStatus("duplicatePhone")
-      setTimeout(() => setSubmitStatus("idle"), 4000)
+    const phone10 = normalizePhone10(mobile)
+    if (isBlockedOrFakePhone10(phone10)) {
+      setSubmitStatus("phone")
       return
     }
 
     setIsSubmitting(true)
+    setSubmitStatus("idle")
 
     try {
       const formData = new FormData()
       formData.append("access_key", "7a6bc102-dcc3-4f79-a088-0a0f5bd21923")
-      formData.append("name", name.trim())
+      formData.append("name", trimmedName)
       formData.append("subject", `New Inquiry: Mahalaxmi Nagar 51 (${plotCategory})`)
       formData.append(
         "message",
-        `Name: ${name.trim()}\nMobile: ${phone10}\nPlot Category: ${plotCategory}\nPreferred Visit Date: ${visitDate || "Not Specified"}\nAssigned Desk: Parmanand Bopche (+91 9822942446)`
+        `Name: ${trimmedName}\nMobile: ${phone10}\nPlot Category: ${plotCategory}\nPreferred Visit Date: ${visitDate || "Not Specified"}\nAssigned Desk: Parmanand Bopche (+91 9822942446)`
       )
 
       const res = await fetch("https://api.web3forms.com/submit", {
@@ -314,19 +276,14 @@ export default function ContactSection() {
               </div>
 
               {/* Status alerts */}
+              {submitStatus === "name" && (
+                <div className="p-3 rounded-xl bg-red-50 text-red-700 text-xs">
+                  Please enter your full name.
+                </div>
+              )}
               {submitStatus === "phone" && (
                 <div className="p-3 rounded-xl bg-red-50 text-red-700 text-xs">
                   Please enter a valid 10-digit Indian mobile number.
-                </div>
-              )}
-              {submitStatus === "duplicatePhone" && (
-                <div className="p-3 rounded-xl bg-amber-50 text-amber-800 text-xs">
-                  This phone number has already been registered recently.
-                </div>
-              )}
-              {submitStatus === "rateLimit" && (
-                <div className="p-3 rounded-xl bg-amber-50 text-amber-800 text-xs">
-                  Inquiry already received. Our desk will contact you shortly.
                 </div>
               )}
               {submitStatus === "error" && (
